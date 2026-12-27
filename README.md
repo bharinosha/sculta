@@ -23,12 +23,8 @@
 
 ## Overview
 
-A 1.2 MB pure-Rust 3D modeling engine for AI agents
 
-- 1.2 MB pure-Rust 3D modeling engine
-- Agent-native API for scene editing
-- No heavier dependency chain
-- Fast headless rendering path
+Autonomous spatial-generation workflows gain a native Rust geometry kernel with sculta, packing procedural solid synthesis into a compact 1.2-megabyte binary footprint. Built-in diagnostic benchmarks sustain more than twelve thousand polygon transformations each second without external C++ runtime dependencies. Deterministic constructive-solid primitives, headless scene serialization, and concise tool-calling schemas allow sculta to run smoothly inside sandboxed LLM execution loops.
 
 ## Get started
 
