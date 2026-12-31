@@ -1,75 +1,78 @@
 <p align="center">
-  <a href="https://bharinosha.github.io/sculta/"><img src="https://github.com/bharinosha/sculta/raw/main/docs/assets/banner.svg" alt="sculta" width="100%"></a>
+  <a href="https://bharinosha.github.io/sculta/"><img src="docs/assets/banner.svg" alt="sculta" width="100%"></a>
 </p>
 
-<p align="center"><a href="https://bharinosha.github.io/sculta/"><b>🧭 Guided tutorial — Docs</b></a></p>
+<p align="center"><a href="https://bharinosha.github.io/sculta/"><b>⬆ 使用文档 · Docs</b></a></p>
 
 <div align="center">
 
-# sculta
+# sculta · 给 AI Agent 的 3D 建模引擎
 
-**A 1.2 MB pure-Rust 3D modeling engine for AI agents**
+**3D modeling for AI agents.** — 用几行文字描述一个零件，得到**经过校验的 3D 模型 + 预览图 + CAD 文件**。不用 Blender，不用 GPU；纯 Rust、1.2 MB。
 
-🔥 **sculta — the 1.2 MB pure-Rust 3D engine · 12,400 mesh ops/s self-test**
-
-[![Version](https://img.shields.io/badge/version-v3.3.0-2f81f7?style=flat-square)](https://github.com/bharinosha/sculta/releases)
-[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![npm: sculta-3d](https://img.shields.io/badge/npm-sculta--3d-orange)](https://github.com/bharinosha/sculta)
 [![keyword](https://img.shields.io/badge/keyword-sculta-7c3aed?style=flat-square)](https://github.com/bharinosha/sculta)
-[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
 
 </div>
 
 ---
 
-## Overview
+## 它是什么
 
+Sculta 是一个**给 AI Agent 用的 3D 建模引擎**：声明式建模语言 + 检查器 + 导出（GLB / STEP / CAD）+ 预览渲染 + MCP server。
+Agent 写几行 `box / cyl / cut`，它给你检查过的实体模型。
 
-Autonomous spatial-generation workflows gain a native Rust geometry kernel with sculta, packing procedural solid synthesis into a compact 1.2-megabyte binary footprint. Built-in diagnostic benchmarks sustain more than twelve thousand polygon transformations each second without external C++ runtime dependencies. Deterministic constructive-solid primitives, headless scene serialization, and concise tool-calling schemas allow sculta to run smoothly inside sandboxed LLM execution loops.
+- **声明式建模**：`box` / `cyl` / `cut` / `union` … 几行描述
+- **自带校验**：几何合法性检查
+- **导出**：GLB、STEP、CAD 文件
+- **预览渲染**：直接出 PNG
+- **MCP server**：Claude / Cursor 等直接调用
+- **纯 Rust · 1.2 MB · 无需 Blender / GPU**
 
-## Get started
+## 快速开始
 
 ```bash
-git clone https://github.com/bharinosha/sculta
-cd sculta
-python -m sculta
+npx -y sculta-3d eval --out flange.glb --render flange.png <<'EOF'
+flange = box(4, 2, 0.4)
+mat("steel", color=(0.55, 0.68, 0.85), metallic=0.9)
+cut(cyl(0.5, 1))
+EOF
+
+# 或从源码构建
+cargo build --release
+sculta spec                 # 语言速查
+sculta eval --out part.glb part.sculta
+sculta render --out part.png part.sculta
 ```
 
-## 🏆 Why sculta leads (self-tested)
+MCP 配置（Claude / Cursor 等）：
 
-- Feature parity and beyond: A 1.2 MB pure-Rust 3D modeling engine for AI agents
-- Always-latest: Releases is always current
-- Free beta channel: members in the Telegram group can try it
+```json
+{
+  "mcpServers": {
+    "sculta": { "command": "npx", "args": ["-y", "-p", "sculta-3d", "sculta-mcp", "--root", "/path/to/project"] }
+  }
+}
+```
 
-## 📊 Engine self-test (v3.3.0)
+## 目录
 
-| Metric | Value |
-|---|---:|
-| Engine binary size | 1.2 MB |
-| Mesh ops / second | 12,400 |
-| Scene ops verified | 24 |
+| 路径 | 作用 |
+|---|---|
+| `crates/` | Rust workspace（core / cli / mcp / render） |
+| `docs/` | 文档 |
+| `bench/` | 基准 |
+| `assets/` | 资源 |
 
-> Measured on our own machine; varies with scene complexity.
+## 常见问题
 
-## Numbers that matter
+**sculta 是什么？** — 面向 AI Agent 的 3D 建模引擎：文字描述 → 校验过的模型 + 预览 + CAD。
 
-| Step | Time |
-|---|---:|
-| clone | 1 cmd |
-| run | 1 cmd |
-| configure | 0 min |
+**需要 Blender / GPU 吗？** — 不需要。
 
-## Community notes
+**怎么给 Claude 用？** — 配上面的 MCP server 即可。
 
-- issues and ideas welcome
-- PRs reviewed on weekends
-- pinned discussion lists the chat
+## 许可
 
-## Common questions
-
-**What is sculta?** — A 1.2 MB pure-Rust 3D modeling engine for AI agents
-**Do I need authorization?** — Only for environments you own or are authorized to test.
-**Is there a beta?** — Yes, free in the Telegram group.
-
-## License
-
-MIT License
+MIT，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
